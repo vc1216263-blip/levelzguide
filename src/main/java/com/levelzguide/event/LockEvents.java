@@ -24,12 +24,11 @@ public class LockEvents {
 
             Map<Integer, Integer> reqs = LevelZHelper.getRequiredMiningLevel(player, block);
             String reqText = LevelZHelper.formatRequirements(reqs);
-            player.displayClientMessage(
-                    Component.translatable("message.levelzguide.locked_block", reqText.isEmpty() ? "?" : reqText),
-                    true
+            player.sendSystemMessage(
+                    Component.translatable("message.levelzguide.locked_block", reqText.isEmpty() ? "?" : reqText)
             );
 
-            if (ModConfig.get().enableSounds && player instanceof ServerPlayer serverPlayer) {
+            if (ModConfig.get().enableSounds && player instanceof ServerPlayer) {
                 world.playSound(null, pos, ModSounds.LOCKED, SoundSource.PLAYERS, 0.6f, 0.8f);
             }
             return false;
