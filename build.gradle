@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.17-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id 'maven-publish'
 }
 
@@ -18,16 +18,16 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings loom.officialMojangMappings()
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // 26.x is unobfuscated — no mappings line
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    modImplementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
-    modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+    implementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
+    compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 
-    modCompileOnly "maven.modrinth:levelz:2.1.0+26.3-fabric"
-    modRuntimeOnly "maven.modrinth:levelz:2.1.0+26.3-fabric"
-    modRuntimeOnly "maven.modrinth:libz:1.0.3+26.3"
+    compileOnly "maven.modrinth:levelz:2.1.0+26.3-fabric"
+    localRuntime "maven.modrinth:levelz:2.1.0+26.3-fabric"
+    localRuntime "maven.modrinth:libz:1.3.0+26.3"
 }
 
 processResources {
@@ -38,11 +38,11 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 21
+    it.options.release = 25
 }
 
 java {
     withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
