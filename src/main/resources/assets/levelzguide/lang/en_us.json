@@ -1,0 +1,9 @@
+{
+  "item.levelzguide.guide_book": "LevelZ Guide Book",
+  "key.levelzguide.open_guide": "Open LevelZ Guide",
+  "category.levelzguide": "LevelZ Guide",
+  "message.levelzguide.locked": "Locked! Requires %s",
+  "message.levelzguide.locked_block": "This block requires: %s",
+  "gui.levelzguide.title": "LevelZ Guide",
+  "gui.done": "Done"
+}
