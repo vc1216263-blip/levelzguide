@@ -9,8 +9,7 @@
   "environment": "*",
   "entrypoints": {
     "main": ["com.levelzguide.LevelZGuide"],
-    "client": ["com.levelzguide.LevelZGuideClient"],
-    "modmenu": ["com.levelzguide.ModMenuIntegration"]
+    "client": ["com.levelzguide.LevelZGuideClient"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
