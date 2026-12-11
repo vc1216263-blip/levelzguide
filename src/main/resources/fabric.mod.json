@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "levelzguide",
+  "version": "${version}",
+  "name": "LevelZ Guide",
+  "description": "Helpful announcements, tooltips, guide book and HUD for LevelZ. Makes early game much clearer.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.levelzguide.LevelZGuide"],
+    "client": ["com.levelzguide.LevelZGuideClient"],
+    "modmenu": ["com.levelzguide.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=21",
+    "fabric-api": "*",
+    "cloth-config": "*",
+    "levelz": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
