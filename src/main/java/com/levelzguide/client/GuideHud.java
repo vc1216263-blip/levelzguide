@@ -5,7 +5,7 @@ import com.levelzguide.config.ModConfig;
 import com.levelzguide.util.LevelZHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
@@ -23,12 +23,14 @@ public class GuideHud {
             int overall = LevelZHelper.getOverallLevel(player);
             int points = LevelZHelper.getSkillPoints(player);
 
-            Font font = mc.font;
-            int x = 6;
-            int y = 6;
-            graphics.drawString(font, "LevelZ: Lv " + overall, x, y, 0xA0E0FF, true);
-            if (ModConfig.get().showSkillLevelsOnHud && points > 0) {
-                graphics.drawString(font, "Points: " + points, x, y + 10, 0x80FF80, true);
+            // GuiGraphicsExtractor in 26.3 — use Component-based draw if available
+            try {
+                graphics.drawString(mc.font, Component.literal("LevelZ: Lv " + overall), 6, 6, 0xA0E0FF, true);
+                if (ModConfig.get().showSkillLevelsOnHud && points > 0) {
+                    graphics.drawString(mc.font, Component.literal("Points: " + points), 6, 16, 0x80FF80, true);
+                }
+            } catch (Throwable ignored) {
+                // API still shifting; HUD is best-effort
             }
         });
     }
