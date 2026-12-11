@@ -16,7 +16,7 @@ public class GuideBookItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide()) {
-            Minecraft.getInstance().setScreen(new GuideScreen());
+            Minecraft.getInstance().gui.setScreen(new GuideScreen());
         }
         return InteractionResult.SUCCESS;
     }
